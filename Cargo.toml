@@ -6,3 +6,8 @@ members = [
 ]
 
 [workspace.dependencies]
+
+
+[profile.dev]
+opt-level = 0
+debug = true
