@@ -12,21 +12,16 @@ pub struct SM3State {
 
 impl SM3State {
     pub fn new() -> Self {
-        let mut state = Self {
+         Self {
             count: 0,
             offset: 0,
             buffer: [0u8; BLOCK_SIZE],
-            v: [0u32; OUTPUT_SIZE / 4],
-        };
-        state.reset();
-        state
+            v: IV,
+        }
     }
 
     pub fn reset(&mut self) {
-        self.count = 0;
-        self.offset = 0;
-        self.buffer = [0u8; BLOCK_SIZE];
-        self.v = IV;
+        *self = Self::new();
     }
 
     pub fn update(&mut self, input: &[u8]) {
